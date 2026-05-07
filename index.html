@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mithu's Guest House | Budget-Friendly Accommodation Kolkata</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark-grey: #2c2c2c;
+            --light-bg: #fdfaf5;
+            --white: #ffffff;
+            --whatsapp: #25d366;
+            --call: #007bff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; color: var(--dark-grey); line-height: 1.6; overflow-x: hidden; background-color: var(--white); }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        html { scroll-behavior: smooth; }
+
+        /* Navigation */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 8%; background: var(--white); position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand-icon { width: 45px; height: 45px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; }
+        .brand-text { display: flex; flex-direction: column; }
+        .brand-text .top { font-weight: 700; color: var(--dark-grey); font-size: 1.2rem; }
+        .brand-text .bottom { font-size: 0.7rem; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
+
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 30px; }
+        .nav-links a { text-decoration: none; color: var(--dark-grey); font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* Hero Section */
+        .hero {
+            height: 85vh; min-height: 600px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: white; padding: 0 5%;
+        }
+        .hero h1 { font-size: 4.5rem; margin-bottom: 10px; line-height: 1.1; }
+        .hero p { font-size: 1.2rem; margin-bottom: 35px; max-width: 700px; font-weight: 300; }
+        .btn-book { padding: 18px 40px; background: var(--gold); color: white; text-decoration: none; border-radius: 50px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: 0.4s; }
+        .btn-book:hover { background: var(--white); color: var(--gold); transform: scale(1.05); }
+
+        /* Welcome Section */
+        .section { padding: 80px 8%; text-align: center; }
+        .section-title { font-size: 2.5rem; margin-bottom: 20px; }
+        .underline { width: 60px; height: 3px; background: var(--gold); margin: 0 auto 40px; }
+
+        /* Amenities Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .card { padding: 40px; background: var(--light-bg); border-radius: 15px; transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); background: var(--white); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .card i { font-size: 2.5rem; color: var(--gold); margin-bottom: 20px; }
+        .card h3 { margin-bottom: 10px; font-size: 1.5rem; }
+
+        /* Gallery */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; padding: 20px 8%; }
+        .img-box { height: 300px; border-radius: 10px; overflow: hidden; position: relative; }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .img-box:hover img { transform: scale(1.1); }
+
+        /* Contact Area */
+        .contact-box { background: var(--dark-grey); color: white; padding: 60px 8%; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; border-radius: 20px; margin: 40px 8%; }
+        .contact-info h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .info-item { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; font-size: 1.1rem; }
+        .info-item i { color: var(--gold); }
+
+        /* Floating Buttons */
+        .float-btns { position: fixed; bottom: 30px; right: 30px; z-index: 1000; display: flex; flex-direction: column; gap: 15px; }
+        .float-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 26px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); transition: 0.3s; }
+        .wa-btn { background: var(--whatsapp); }
+        .call-btn { background: var(--call); }
+        .float-icon:hover { transform: translateY(-5px); }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+            .contact-box { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="brand">
+            <div class="brand-icon"><i class="fas fa-hotel"></i></div>
+            <div class="brand-text">
+                <span class="top">Mithu's</span>
+                <span class="bottom">Guest House</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#amenities">Amenities</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1 data-aos="fade-up">Your Home Away From Home</h1>
+        <p data-aos="fade-up" data-aos-delay="200">Budget-friendly, secure, and comfortable rooms in the heart of Phoolbagan, Kolkata.</p>
+        <a href="tel:+919231350017" class="btn-book" data-aos="zoom-in">Book Now</a>
+    </section>
+
+    <section class="section" id="about">
+        <h2 class="section-title" data-aos="fade-down">Safe & Comfortable Stay</h2>
+        <div class="underline"></div>
+        <p style="max-width: 900px; margin: 0 auto; font-size: 1.1rem; color: #666;">
+            Located in Subhas Sarobar Park, Beleghata, Mithu’s Guest House is a reputable and secure choice for students, professionals, and backpackers. 
+            We pride ourselves on providing fully furnished rooms with 24-hour support in a homely environment.
+        </p>
+    </section>
+
+    <section class="section" id="amenities" style="background-color: #fff;">
+        <div class="grid">
+            <div class="card" data-aos="fade-up">
+                <i class="fas fa-bed"></i>
+                <h3>Furnished Rooms</h3>
+                <p>Clean, comfortable beds with all necessary furniture for long or short stays.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Secure Environment</h3>
+                <p>Reputable and safe atmosphere, ideal for solo travelers and students.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-clock"></i>
+                <h3>24/7 Support</h3>
+                <p>Round-the-clock assistance to ensure your stay is completely hassle-free.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="gallery">
+        <div class="img-box" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&q=80&w=800" alt="Room 1"></div>
+        <div class="img-box" data-aos="zoom-in" data-aos-delay="100"><img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&q=80&w=800" alt="Room 2"></div>
+        <div class="img-box" data-aos="zoom-in" data-aos-delay="200"><img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&q=80&w=800" alt="Room 3"></div>
+    </div>
+
+    <section id="contact">
+        <div class="contact-box" data-aos="flip-up">
+            <div class="contact-info">
+                <h2>Find Us In Kolkata</h2>
+                <div class="info-item"><i class="fas fa-map-marker-alt"></i> 26/C, Subhas Sarobar Park, Phoolbagan, Kolkata - 700010</div>
+                <div class="info-item"><i class="fas fa-phone-alt"></i> +91 92313 50017</div>
+                <div class="info-item"><i class="fas fa-train"></i> Easy access to Phoolbagan Metro & Transport</div>
+            </div>
+            <div style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <p style="margin-bottom: 20px; font-size: 1.2rem;">Ready to check-in?</p>
+                <a href="https://wa.me/919231350017?text=I%20would%20like%20to%20book%20a%20room%20at%20Mithu%20Guest%20House" class="btn-book" style="background: var(--whatsapp); border: none;">Chat on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 30px; text-align: center; font-size: 0.9rem; border-top: 1px solid #eee;">
+        &copy; 2026 Mithu's Guest House. All Rights Reserved.
+    </footer>
+
+    <div class="float-btns">
+        <a href="tel:+919231350017" class="float-icon call-btn" title="Call Now"><i class="fas fa-phone-alt"></i></a>
+        <a href="https://wa.me/919231350017?text=Hello,%20I%20am%20interested%20in%20booking%20a%20stay." class="float-icon wa-btn" target="_blank" title="WhatsApp Us"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+</html>
+
